@@ -1,0 +1,1680 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--dynamic-font-sans, "Inter", "Vazirmatn", ui-sans-serif, system-ui, sans-serif);
+  --font-serif: var(--dynamic-font-serif, "Playfair Display", ui-serif, Georgia, serif);
+  --font-mono: var(--dynamic-font-mono, "JetBrains Mono", ui-monospace, SFMono-Regular, monospace);
+
+  /* Overriding the stone palette to match Clean Minimalism theme colors dynamically */
+  --color-stone-50: var(--dynamic-bg-color, #F8F8F7);      /* Clean Minimalism background base */
+  --color-stone-100: var(--dynamic-border-color-soft, #F2F2EF);     /* Soft warm white card background / secondary panels */
+  --color-stone-200: var(--dynamic-border-color, #E5E5E1);     /* Clean Minimalism border color */
+  --color-stone-300: var(--dynamic-border-color, #D0D0CA);     /* Intermediate border/divider */
+  --color-stone-400: var(--dynamic-text-secondary, #A2A29B);     /* Muted metadata and borders */
+  --color-stone-500: var(--dynamic-text-secondary, #70706B);     /* Clean Minimalism secondary/muted text */
+  --color-stone-600: var(--dynamic-text-color, #595955);     /* Medium-dark body text */
+  --color-stone-700: var(--dynamic-text-color, #42423E);     /* Dark body text */
+  --color-stone-800: var(--dynamic-heading-color, #2C2C29);     /* Deep charcoal text */
+  --color-stone-900: var(--dynamic-heading-color, #1A1A1A);     /* Clean Minimalism main text/headers */
+  --color-stone-950: var(--dynamic-button-color, #1A1A1A);     /* Clean Minimalism rich black accent/buttons */
+}
+
+/* Premium smooth color transitions */
+body, header, footer, nav, button.smooth-theme-transition {
+  transition: background-color 350ms cubic-bezier(0.4, 0, 0.2, 1), 
+              color 350ms cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* From Uiverse.io by barisdogansutcu - Wishlist Heart Button */
+.uiverse-wishlist-btn label {
+  background-color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px 10px 12px;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 10px;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  color: black;
+  border: 1px solid #e5e5e1;
+  transition: all 0.25s ease;
+}
+
+.uiverse-wishlist-btn label:hover {
+  border-color: #2c2c29;
+  box-shadow: rgba(149, 157, 165, 0.3) 0px 10px 28px;
+}
+
+.uiverse-wishlist-btn input {
+  display: none;
+}
+
+.uiverse-wishlist-btn input:checked + label svg {
+  fill: hsl(0deg 100% 50%);
+  stroke: hsl(0deg 100% 50%);
+  animation: heartButton 1s;
+}
+
+@keyframes heartButton {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.3);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.uiverse-wishlist-btn input + label .action {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+}
+
+.uiverse-wishlist-btn input + label .action span {
+  grid-column-start: 1;
+  grid-column-end: 1;
+  grid-row-start: 1;
+  grid-row-end: 1;
+  transition: all .5s;
+}
+
+.uiverse-wishlist-btn input + label .action span.option-1 {
+  transform: translate(0px,0%);
+  opacity: 1;
+}
+
+.uiverse-wishlist-btn input:checked + label .action span.option-1 {
+  transform: translate(0px,-100%);
+  opacity: 0;
+}
+
+.uiverse-wishlist-btn input + label .action span.option-2 {
+  transform: translate(0px,100%);
+  opacity: 0;
+}
+
+.uiverse-wishlist-btn input:checked + label .action span.option-2 {
+  transform: translate(0px,0%);
+  opacity: 1;
+}
+
+/* Direct class overrides to seamlessly bind UI components to the selected custom color palette */
+.bg-stone-950 {
+  background-color: var(--dynamic-primary-color) !important;
+}
+
+.hover\:bg-stone-900:hover, 
+.hover\:bg-stone-950:hover,
+.hover\:bg-stone-800:hover,
+.hover\:bg-black:hover {
+  background-color: var(--dynamic-hover-color) !important;
+}
+
+/* Premium Gradients for custom elements (headers, banners, premium buttons) */
+.premium-gradient {
+  background: var(--dynamic-gradient) !important;
+}
+
+/* Borders and active menu items use the accent color */
+.border-stone-950, 
+header nav button.border-stone-950,
+.border-primary {
+  border-color: var(--dynamic-accent-color) !important;
+}
+
+.text-stone-950, 
+header nav button.text-stone-950 {
+  color: var(--dynamic-primary-color) !important;
+}
+
+/* Active links / navigation highlights */
+.active-nav,
+.text-accent,
+header nav a.active,
+.mobile-nav-active {
+  color: var(--dynamic-accent-color) !important;
+  border-color: var(--dynamic-accent-color) !important;
+}
+
+/* Icons, active states, indicators, highlights update dynamically */
+.stroke-stone-950 {
+  stroke: var(--dynamic-primary-color) !important;
+}
+
+.fill-stone-950 {
+  fill: var(--dynamic-primary-color) !important;
+}
+
+/* Accent highlight updates for links, active indicators, ratings, highlights */
+.text-amber-600, 
+.text-amber-500,
+.text-amber-400,
+.text-primary,
+.text-stone-900:hover {
+  color: var(--dynamic-accent-color) !important;
+}
+
+.bg-amber-400,
+.bg-amber-500,
+.bg-primary {
+  background-color: var(--dynamic-primary-color) !important;
+}
+
+.border-amber-500,
+.border-amber-400 {
+  border-color: var(--dynamic-accent-color) !important;
+}
+
+.fill-amber-400,
+.fill-amber-500 {
+  fill: var(--dynamic-accent-color) !important;
+}
+
+/* Cart highlights, badges, and wishlist icons */
+.bg-rose-500,
+.bg-red-500 {
+  background-color: var(--dynamic-primary-color) !important;
+}
+
+.text-rose-500,
+.text-red-500 {
+  color: var(--dynamic-accent-color) !important;
+}
+
+.fill-rose-500,
+.fill-red-500 {
+  fill: var(--dynamic-accent-color) !important;
+}
+
+/* Interactive elements: checkboxes, radios, switches */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  accent-color: var(--dynamic-accent-color) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--dynamic-accent-color) !important;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--dynamic-glow-color) !important;
+}
+
+/* --- High Contrast Form Control Input Fix --- */
+/* Ensure all inputs, textareas, selects, and contenteditable elements have dark, highly legible text when placed on a light background. */
+html:not(.dark) input,
+html:not(.dark) select,
+html:not(.dark) textarea,
+html:not(.dark) [contenteditable="true"] {
+  color: #111111 !important;
+}
+
+/* Also enforce dark text on any light-background elements regardless of global dark theme classes (since panels, modals, and tables in the admin view often have white/light bases) */
+.bg-white input,
+.bg-stone-50 input,
+.bg-stone-100 input,
+.bg-stone-200 input,
+.bg-stone-300 input,
+.bg-gray-50 input,
+.bg-gray-100 input,
+.bg-white select,
+.bg-stone-50 select,
+.bg-stone-100 select,
+.bg-stone-200 select,
+.bg-stone-300 select,
+.bg-gray-50 select,
+.bg-gray-100 select,
+.bg-white textarea,
+.bg-stone-50 textarea,
+.bg-stone-100 textarea,
+.bg-stone-200 textarea,
+.bg-stone-300 textarea,
+.bg-gray-50 textarea,
+.bg-gray-100 textarea,
+.bg-white [contenteditable="true"],
+.bg-stone-50 [contenteditable="true"],
+.bg-stone-100 [contenteditable="true"],
+.bg-stone-200 [contenteditable="true"],
+.bg-stone-300 [contenteditable="true"],
+input.bg-white,
+input.bg-stone-50,
+input.bg-stone-100,
+input.bg-stone-200,
+input.bg-stone-300,
+input.bg-gray-50,
+input.bg-gray-100,
+textarea.bg-white,
+textarea.bg-stone-50,
+textarea.bg-stone-100,
+textarea.bg-stone-200,
+textarea.bg-stone-300,
+textarea.bg-gray-50,
+textarea.bg-gray-100,
+select.bg-white,
+select.bg-stone-50,
+select.bg-stone-100,
+select.bg-stone-200,
+select.bg-stone-300,
+select.bg-gray-50,
+select.bg-gray-100 {
+  color: #111111 !important;
+}
+
+/* Ensure placeholder elements remain distinct and legible */
+input::placeholder,
+textarea::placeholder {
+  color: #70706B !important;
+  opacity: 0.65 !important;
+}
+
+/* Preserve bright high-contrast text on dark background inputs (such as the admin website manager query box, search fields, or dark mode components) */
+input.bg-stone-900::placeholder,
+input.bg-stone-950::placeholder,
+input.bg-[#16161C]::placeholder,
+input[class*="bg-stone-900"]::placeholder,
+input[class*="bg-stone-950"]::placeholder,
+input[class*="bg-[#16161C]"]::placeholder,
+textarea.bg-stone-900::placeholder,
+textarea.bg-stone-950::placeholder,
+textarea.bg-[#16161C]::placeholder,
+textarea[class*="bg-stone-900"]::placeholder,
+textarea[class*="bg-stone-950"]::placeholder,
+textarea[class*="bg-[#16161C]"]::placeholder {
+  color: #a8a29e !important;
+  opacity: 0.6 !important;
+}
+
+/* Smooth shadow & glow classes to apply to card hovers and premium elements */
+.premium-shadow {
+  box-shadow: 0 10px 25px -5px var(--dynamic-shadow-color), 0 8px 10px -6px var(--dynamic-shadow-color) !important;
+}
+
+.premium-card-hover {
+  transition: all 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.premium-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px var(--dynamic-shadow-color) !important;
+  border-color: var(--dynamic-secondary-color) !important;
+}
+
+.premium-glow-button {
+  transition: all 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.premium-glow-button:hover {
+  box-shadow: 0 0 15px var(--dynamic-glow-color) !important;
+}
+
+/* Loading animations */
+.animate-spin-premium {
+  border-color: var(--dynamic-secondary-color) transparent var(--dynamic-primary-color) transparent !important;
+}
+
+/* Checkboxes and Switches styling integration */
+.peer:checked ~ .peer-checked\:bg-stone-900 {
+  background-color: var(--dynamic-primary-color) !important;
+}
+
+/* ==========================================================================
+   CUSTOM ANIMATED TECH/LUXURY BUTTON DESIGN (Theme Adapted)
+   ========================================================================== */
+.btn,
+button.btn,
+a.btn,
+.btn-primary,
+button[type="submit"] {
+  --border-color: var(--dynamic-gradient, linear-gradient(-45deg, var(--dynamic-primary-color, #1a1a1a), var(--dynamic-accent-color, #c8aa65), var(--dynamic-secondary-color, #8e8e93)));
+  --border-width: 0.125em;
+  --curve-size: 0.5em;
+  --blur: 30px;
+  --bg: var(--dynamic-primary-color, #1a1a1a);
+  --color: #ffffff;
+  color: var(--color);
+  cursor: pointer;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5em 1.5em;
+  font-size: 15px;
+  font-weight: 700;
+  border: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  clip-path: polygon(
+    /* Top-left */ 0% var(--curve-size),
+    var(--curve-size) 0,
+    /* top-right */ 100% 0,
+    100% calc(100% - var(--curve-size)),
+    /* bottom-right 1 */ calc(100% - var(--curve-size)) 100%,
+    /* bottom-right 2 */ 0 100%
+  );
+  transition: color 250ms, transform 200ms ease;
+}
+
+.btn::after,
+.btn::before,
+button.btn::after,
+button.btn::before,
+a.btn::after,
+a.btn::before,
+.btn-primary::after,
+.btn-primary::before,
+button[type="submit"]::after,
+button[type="submit"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.btn::before,
+button.btn::before,
+a.btn::before,
+.btn-primary::before,
+button[type="submit"]::before {
+  background: var(--border-color);
+  background-size: 300% 300%;
+  animation: move-bg7234 5s ease infinite;
+  z-index: -2;
+}
+
+@keyframes move-bg7234 {
+  0% {
+    background-position: 31% 0%;
+  }
+
+  50% {
+    background-position: 70% 100%;
+  }
+
+  100% {
+    background-position: 31% 0%;
+  }
+}
+
+.btn::after,
+button.btn::after,
+a.btn::after,
+.btn-primary::after,
+button[type="submit"]::after {
+  background: var(--bg);
+  z-index: -1;
+  clip-path: polygon(
+    /* Top-left */ var(--border-width)
+      calc(var(--curve-size) + var(--border-width) * 0.5),
+    calc(var(--curve-size) + var(--border-width) * 0.5) var(--border-width),
+    /* top-right */ calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+    /* bottom-right 1 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width)),
+    /* bottom-right 2 */ var(--border-width) calc(100% - var(--border-width))
+  );
+  transition: clip-path 500ms;
+}
+
+.btn:where(:hover, :focus)::after,
+button.btn:where(:hover, :focus)::after,
+a.btn:where(:hover, :focus)::after,
+.btn-primary:where(:hover, :focus)::after,
+button[type="submit"]:where(:hover, :focus)::after {
+  clip-path: polygon(
+    /* Top-left */ calc(100% - var(--border-width))
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+    calc(100% - var(--border-width)) var(--border-width),
+    /* top-right */ calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5)),
+    /* bottom-right 1 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width)),
+    /* bottom-right 2 */
+      calc(100% - calc(var(--curve-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width))
+  );
+  transition: 200ms;
+}
+
+.btn:where(:hover, :focus),
+button.btn:where(:hover, :focus),
+a.btn:where(:hover, :focus),
+.btn-primary:where(:hover, :focus),
+button[type="submit"]:where(:hover, :focus) {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   3D ISOMETRIC DELIVERY BOX LOADER (Product Images Animated In)
+   ========================================================================== */
+.loader {
+  --duration: 3s;
+  --primary: var(--dynamic-primary-color, #18181b);
+  --primary-light: var(--dynamic-accent-color, #d4af37);
+  --primary-rgba: rgba(24, 24, 27, 0);
+  width: 200px;
+  height: 300px;
+  position: relative;
+  transform-style: preserve-3d;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .loader {
+    zoom: 0.65;
+  }
+}
+
+.loader:before, .loader:after {
+  --r: 20.5deg;
+  content: "";
+  width: 320px;
+  height: 140px;
+  position: absolute;
+  right: 32%;
+  bottom: -11px;
+  background: var(--dynamic-bg-light, #f5f5f4);
+  transform: translateZ(200px) rotate(var(--r));
+  -webkit-animation: mask var(--duration) linear forwards infinite;
+  animation: mask var(--duration) linear forwards infinite;
+}
+
+.loader:after {
+  --r: -20.5deg;
+  right: auto;
+  left: 32%;
+}
+
+.loader .ground {
+  position: absolute;
+  left: -50px;
+  bottom: -120px;
+  transform-style: preserve-3d;
+  transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+}
+
+.loader .ground div {
+  transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+  width: 200px;
+  height: 200px;
+  background: var(--primary);
+  background: linear-gradient(45deg, var(--primary) 0%, var(--primary) 50%, var(--primary-light) 50%, var(--primary-light) 100%);
+  transform-style: preserve-3d;
+  -webkit-animation: ground var(--duration) linear forwards infinite;
+  animation: ground var(--duration) linear forwards infinite;
+}
+
+.loader .ground div:before, .loader .ground div:after {
+  --rx: 90deg;
+  --ry: 0deg;
+  --x: 44px;
+  --y: 162px;
+  --z: -50px;
+  content: "";
+  width: 156px;
+  height: 300px;
+  opacity: 0;
+  background: linear-gradient(var(--primary), var(--primary-rgba));
+  position: absolute;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--x), var(--y)) translateZ(var(--z));
+  -webkit-animation: ground-shine var(--duration) linear forwards infinite;
+  animation: ground-shine var(--duration) linear forwards infinite;
+}
+
+.loader .ground div:after {
+  --rx: 90deg;
+  --ry: 90deg;
+  --x: 0;
+  --y: 177px;
+  --z: 150px;
+}
+
+.loader .box {
+  --x: 0;
+  --y: 0;
+  position: absolute;
+  -webkit-animation: var(--duration) linear forwards infinite;
+  animation: var(--duration) linear forwards infinite;
+  transform: translate(var(--x), var(--y));
+}
+
+.loader .box div {
+  background-color: var(--primary);
+  width: 48px;
+  height: 48px;
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-animation: var(--duration) ease forwards infinite;
+  animation: var(--duration) ease forwards infinite;
+  transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.loader .box div .box-product-img {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  object-fit: cover;
+  border-radius: 2px;
+  z-index: 10;
+  transform: translateZ(1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  pointer-events: none;
+}
+
+.loader .box div:before, .loader .box div:after {
+  --rx: 90deg;
+  --ry: 0deg;
+  --z: 24px;
+  --y: -24px;
+  --x: 0;
+  content: "";
+  position: absolute;
+  background-color: inherit;
+  width: inherit;
+  height: inherit;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--x), var(--y)) translateZ(var(--z));
+  filter: brightness(var(--b, 1.2));
+}
+
+.loader .box div:after {
+  --rx: 0deg;
+  --ry: 90deg;
+  --x: 24px;
+  --y: 0;
+  --b: 1.4;
+}
+
+.loader .box.box0 {
+  --x: -220px;
+  --y: -120px;
+  left: 58px;
+  top: 108px;
+}
+
+.loader .box.box1 {
+  --x: -260px;
+  --y: 120px;
+  left: 25px;
+  top: 120px;
+}
+
+.loader .box.box2 {
+  --x: 120px;
+  --y: -190px;
+  left: 58px;
+  top: 64px;
+}
+
+.loader .box.box3 {
+  --x: 280px;
+  --y: -40px;
+  left: 91px;
+  top: 120px;
+}
+
+.loader .box.box4 {
+  --x: 60px;
+  --y: 200px;
+  left: 58px;
+  top: 132px;
+}
+
+.loader .box.box5 {
+  --x: -220px;
+  --y: -120px;
+  left: 25px;
+  top: 76px;
+}
+
+.loader .box.box6 {
+  --x: -260px;
+  --y: 120px;
+  left: 91px;
+  top: 76px;
+}
+
+.loader .box.box7 {
+  --x: -240px;
+  --y: 200px;
+  left: 58px;
+  top: 87px;
+}
+
+.loader .box0 {
+  -webkit-animation-name: box-move0;
+  animation-name: box-move0;
+}
+
+.loader .box0 div {
+  -webkit-animation-name: box-scale0;
+  animation-name: box-scale0;
+}
+
+.loader .box1 {
+  -webkit-animation-name: box-move1;
+  animation-name: box-move1;
+}
+
+.loader .box1 div {
+  -webkit-animation-name: box-scale1;
+  animation-name: box-scale1;
+}
+
+.loader .box2 {
+  -webkit-animation-name: box-move2;
+  animation-name: box-move2;
+}
+
+.loader .box2 div {
+  -webkit-animation-name: box-scale2;
+  animation-name: box-scale2;
+}
+
+.loader .box3 {
+  -webkit-animation-name: box-move3;
+  animation-name: box-move3;
+}
+
+.loader .box3 div {
+  -webkit-animation-name: box-scale3;
+  animation-name: box-scale3;
+}
+
+.loader .box4 {
+  -webkit-animation-name: box-move4;
+  animation-name: box-move4;
+}
+
+.loader .box4 div {
+  -webkit-animation-name: box-scale4;
+  animation-name: box-scale4;
+}
+
+.loader .box5 {
+  -webkit-animation-name: box-move5;
+  animation-name: box-move5;
+}
+
+.loader .box5 div {
+  -webkit-animation-name: box-scale5;
+  animation-name: box-scale5;
+}
+
+.loader .box6 {
+  -webkit-animation-name: box-move6;
+  animation-name: box-move6;
+}
+
+.loader .box6 div {
+  -webkit-animation-name: box-scale6;
+  animation-name: box-scale6;
+}
+
+.loader .box7 {
+  -webkit-animation-name: box-move7;
+  animation-name: box-move7;
+}
+
+.loader .box7 div {
+  -webkit-animation-name: box-scale7;
+  animation-name: box-scale7;
+}
+
+@-webkit-keyframes box-move0 {
+  12% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  25%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move0 {
+  12% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  25%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale0 {
+  6% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  14%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale0 {
+  6% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  14%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move1 {
+  16% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  29%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move1 {
+  16% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  29%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale1 {
+  10% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  18%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale1 {
+  10% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  18%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move2 {
+  20% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  33%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move2 {
+  20% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  33%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale2 {
+  14% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  22%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale2 {
+  14% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  22%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move3 {
+  24% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  37%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move3 {
+  24% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  37%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale3 {
+  18% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  26%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale3 {
+  18% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  26%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move4 {
+  28% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  41%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move4 {
+  28% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  41%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale4 {
+  22% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  30%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale4 {
+  22% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  30%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move5 {
+  32% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  45%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move5 {
+  32% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  45%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale5 {
+  26% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  34%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale5 {
+  26% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  34%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move6 {
+  36% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  49%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move6 {
+  36% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  49%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale6 {
+  30% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  38%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale6 {
+  30% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  38%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes box-move7 {
+  40% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  53%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@keyframes box-move7 {
+  40% {
+    transform: translate(var(--x), var(--y));
+  }
+
+  53%, 52% {
+    transform: translate(0, 0);
+  }
+
+  80% {
+    transform: translate(0, -32px);
+  }
+
+  90%, 100% {
+    transform: translate(0, 188px);
+  }
+}
+
+@-webkit-keyframes box-scale7 {
+  34% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  42%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@keyframes box-scale7 {
+  34% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  }
+
+  42%, 100% {
+    transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1);
+  }
+}
+
+@-webkit-keyframes ground {
+  0%, 65% {
+    transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+  }
+
+  75%, 90% {
+    transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(1);
+  }
+
+  100% {
+    transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+  }
+}
+
+@keyframes ground {
+  0%, 65% {
+    transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+  }
+
+  75%, 90% {
+    transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(1);
+  }
+
+  100% {
+    transform: rotateX(90deg) rotateY(0deg) translate(-48px, -120px) translateZ(100px) scale(0);
+  }
+}
+
+@-webkit-keyframes ground-shine {
+  0%, 70% {
+    opacity: 0;
+  }
+
+  75%, 87% {
+    opacity: 0.2;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ground-shine {
+  0%, 70% {
+    opacity: 0;
+  }
+
+  75%, 87% {
+    opacity: 0.2;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes mask {
+  0%, 65% {
+    opacity: 0;
+  }
+
+  66%, 100% {
+    opacity: 1;
+  }
+}
+
+@keyframes mask {
+  0%, 65% {
+    opacity: 0;
+  }
+
+  66%, 100% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   CUSTOM CTA SKEWED BUTTON DESIGN FOR "ئێستا بکڕە" (Buy Now)
+   ========================================================================== */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--dynamic-primary-color, #18181b);
+  transition: all 0.5s ease;
+  box-shadow: 5px 5px 0 var(--dynamic-accent-color, #c8aa65);
+  transform: skewX(-15deg);
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.cta:focus {
+  outline: none;
+}
+
+.cta:hover {
+  transition: 0.5s;
+  background: var(--dynamic-primary-color, #09090b);
+  box-shadow: 8px 8px 0 var(--dynamic-accent-color, #fbc638);
+  transform: skewX(-15deg) translateY(-2px);
+}
+
+.cta.cta-reject {
+  background: #18181b;
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  box-shadow: 5px 5px 0 #dc2626;
+}
+
+.cta.cta-reject:hover {
+  background: #27272a;
+  color: #ffffff;
+  box-shadow: 8px 8px 0 #ef4444;
+  transform: skewX(-15deg) translateY(-2px);
+}
+
+.cta .second {
+  transition: 0.5s;
+  margin-right: 0px;
+}
+
+.cta:hover .second {
+  transition: 0.5s;
+  margin-right: 18px;
+}
+
+.cta .span {
+  transform: skewX(15deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.cta .second {
+  width: 20px;
+  height: 18px;
+  margin-left: 20px;
+  position: relative;
+  display: inline-block;
+  top: 10%;
+}
+
+[dir="rtl"] .cta .second {
+  margin-left: 0;
+  margin-right: 20px;
+  transform: scaleX(-1);
+}
+
+.cta .one {
+  transition: 0.4s;
+  transform: translateX(-60%);
+}
+
+.cta .two {
+  transition: 0.5s;
+  transform: translateX(-30%);
+}
+
+.cta:hover .three {
+  animation: color_anim 1s infinite 0.2s;
+}
+
+.cta:hover .one {
+  transform: translateX(0%);
+  animation: color_anim 1s infinite 0.6s;
+}
+
+.cta:hover .two {
+  transform: translateX(0%);
+  animation: color_anim 1s infinite 0.4s;
+}
+
+@keyframes color_anim {
+  0% {
+    fill: #ffffff;
+  }
+
+  50% {
+    fill: var(--dynamic-accent-color, #fbc638);
+  }
+
+  100% {
+    fill: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   CUSTOM ANIMATED DELETE BUTTON (From Uiverse.io by vinodjangid07)
+   ========================================================================== */
+.delete-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #18181b;
+  border: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.delete-button .delete-svg {
+  width: 15px;
+  height: 15px;
+  transition: all 0.3s ease;
+}
+
+.delete-button .delete-svg path {
+  fill: #ffffff;
+}
+
+.delete-button:hover {
+  width: 105px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  background-color: #ef4444;
+}
+
+.delete-button:hover .delete-svg {
+  width: 18px;
+  height: 18px;
+  transition: all 0.3s ease;
+  transform: translateY(60%);
+}
+
+.delete-button::before {
+  position: absolute;
+  top: -20px;
+  content: attr(data-label);
+  color: #ffffff;
+  transition: all 0.3s ease;
+  font-size: 2px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.delete-button:hover::before {
+  font-size: 11px;
+  opacity: 1;
+  transform: translateY(28px);
+  transition: all 0.3s ease;
+}
+
+/* ==========================================================================
+   CUSTOM FORM STYLING (From Uiverse.io by micaelgomestavares)
+   ========================================================================== */
+.uiverse-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #ffffff;
+  padding: 28px;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.uiverse-flex-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.uiverse-flex-column > label {
+  color: #151717;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.uiverse-input-form {
+  border: 1.5px solid #ecedec;
+  border-radius: 12px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  transition: 0.2s ease-in-out;
+  background-color: #fafafa;
+}
+
+.uiverse-input-form:focus-within {
+  border: 1.5px solid #2d79f3;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(45, 121, 243, 0.12);
+}
+
+.uiverse-input {
+  border: none;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-size: 14px;
+  color: #151717;
+}
+
+.uiverse-input:focus {
+  outline: none;
+}
+
+.uiverse-button-submit {
+  margin: 12px 0 6px 0;
+  background-color: #151717;
+  border: none;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  height: 48px;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.uiverse-button-submit:hover {
+  background-color: #252727;
+}
+
+.uiverse-button-submit:active {
+  transform: scale(0.99);
+}
+
+.uiverse-btn-social {
+  margin-top: 8px;
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 10px;
+  border: 1.5px solid #ecedec;
+  background-color: white;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  color: #151717;
+}
+
+.uiverse-btn-social:hover {
+  border: 1.5px solid #2d79f3;
+  background-color: #f8fafc;
+}
+
+/* ==========================================================================
+   COVER REDESIGN: SHIMMER, GLOW, SHADOWS, AND METALLIC COLORS
+   ========================================================================== */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-150%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(250%) rotate(25deg);
+  }
+}
+
+@keyframes floatPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08) translateY(-8px);
+  }
+}
+
+@keyframes goldGlint {
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(200, 170, 101, 0.4)) brightness(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(245, 213, 71, 0.8)) brightness(1.25);
+  }
+}
+
+.cover-glow-container {
+  position: relative;
+  background: linear-gradient(135deg, #13121d 0%, #171524 40%, #0d0c14 100%);
+  border: 1px solid rgba(200, 170, 101, 0.3);
+  box-shadow: 
+    0 30px 70px -15px rgba(0, 0, 0, 0.9),
+    0 0 50px -10px rgba(200, 170, 101, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cover-shimmer-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(245, 213, 71, 0.18) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 70%
+  );
+  animation: shimmerSweep 7s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.cover-gold-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF0CA 40%, #C8AA65 85%, #E5C378 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldGlint 4s infinite ease-in-out;
+}
+
+.cover-glimmer-orb-1 {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(200, 170, 101, 0.28) 0%, rgba(139, 92, 246, 0.15) 50%, transparent 70%);
+  filter: blur(50px);
+  animation: floatPulse 6s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.cover-glimmer-orb-2 {
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(91, 107, 255, 0.22) 0%, rgba(245, 213, 71, 0.15) 50%, transparent 70%);
+  filter: blur(60px);
+  animation: floatPulse 8s infinite ease-in-out 1s;
+  pointer-events: none;
+}
+
+.cover-badge-shimmer {
+  background: linear-gradient(135deg, rgba(200, 170, 101, 0.2) 0%, rgba(200, 170, 101, 0.05) 100%);
+  border: 1px solid rgba(200, 170, 101, 0.4);
+  box-shadow: 0 0 15px rgba(200, 170, 101, 0.2);
+  color: #F5D547;
+}
+
+.cover-primary-btn {
+  background: linear-gradient(135deg, #E5C378 0%, #C8AA65 50%, #A88842 100%);
+  color: #0A0B0F;
+  box-shadow: 0 8px 25px -5px rgba(200, 170, 101, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cover-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px -5px rgba(200, 170, 101, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  filter: brightness(1.1);
+}
+
+.cover-secondary-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F2F4F8;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.cover-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(200, 170, 101, 0.5);
+  box-shadow: 0 6px 20px rgba(200, 170, 101, 0.2);
+  color: #FFFFFF;
+}
+
+

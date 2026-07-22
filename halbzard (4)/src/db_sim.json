@@ -1,0 +1,541 @@
+{
+  "profiles": [
+    {
+      "id": "usr_admin_1",
+      "full_name": "Akam Ahmad (Admin)",
+      "phone": "07511781674",
+      "governorate": "Erbil",
+      "city": "Erbil",
+      "district": "Bakhtiyari",
+      "detailed_address": "Opposite Gulan Tower, Street 100",
+      "is_admin": true,
+      "created_at": "2026-01-01T12:00:00Z",
+      "updated_at": "2026-01-01T12:00:00Z",
+      "password_hash": "",
+      "wishlist": [
+        "prod-7",
+        "prod-8",
+        "prod-6",
+        "prod-4",
+        "prod-5",
+        "prod-2",
+        "prod-1"
+      ],
+      "role": "Owner Admin",
+      "status": "Active"
+    },
+    {
+      "id": "cust_92xrn627y",
+      "full_name": "akam aaaa",
+      "phone": "07511500000",
+      "governorate": "Erbil",
+      "city": "Erbil",
+      "district": "Central Erbil",
+      "detailed_address": "bnaslawa -altun city - 110",
+      "is_admin": false,
+      "created_at": "2026-07-19T14:27:32.136Z",
+      "updated_at": "2026-07-19T14:27:32.136Z"
+    },
+    {
+      "id": "cust_kk0k9gmn4",
+      "full_name": "AKAM AMANJ",
+      "phone": "07501110000",
+      "governorate": "Sulaymaniyah",
+      "city": "Sulaymaniyah",
+      "district": "Central Sulaymaniyah",
+      "detailed_address": "KO;JPUJ",
+      "is_admin": false,
+      "created_at": "2026-07-19T15:07:54.973Z",
+      "updated_at": "2026-07-19T15:07:54.973Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-men-tops",
+      "name_en": "Men's Tops",
+      "name_ku": "بلوز و تیشێرتی پیاوان",
+      "slug": "mens-tops"
+    },
+    {
+      "id": "cat-women-dresses",
+      "name_en": "Women's Dresses",
+      "name_ku": "کراس و عەزی ئافرەتان",
+      "slug": "womens-dresses"
+    },
+    {
+      "id": "cat-jackets",
+      "name_en": "Jackets & Coats",
+      "name_ku": "چاکەت و قەمسەڵە",
+      "slug": "jackets-coats"
+    },
+    {
+      "id": "cat-unisex-street",
+      "name_en": "Streetwear Unisex",
+      "name_ku": "ستایل و مۆدەی گشتی",
+      "slug": "unisex-streetwear"
+    },
+    {
+      "id": "cat-accessories",
+      "name_en": "Premium Accessories",
+      "name_ku": "پێداویستی و ئێکسسوارات",
+      "slug": "premium-accessories"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "category_id": "cat-jackets",
+      "name_en": "Classic Suede Aviator Jacket",
+      "name_ku": "چاکەتی ئەڤیاتۆر مۆدێرن",
+      "description_en": "Crafted from premium suede leather with thick sherpa lining. Perfect for winter in Sulaymaniyah and Erbil.",
+      "description_ku": "دروستکراوە لە چەرمی سویدی نایاب لەگەڵ ناوپۆشی شێرپای خەست. گونجاوە بۆ زستانی سارد.",
+      "price_usd": 120,
+      "condition": "New",
+      "second_hand_grade": null,
+      "gender": "Men",
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#3E2723",
+        "#212121"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 12,
+      "brand": "Zara Premium",
+      "is_featured": true
+    },
+    {
+      "id": "prod-2",
+      "category_id": "cat-men-tops",
+      "name_en": "Minimalist Heavyweight Cotton Hoodie",
+      "name_ku": "هودی لۆکەیی قورس",
+      "description_en": "Ultra-soft heavyweight organic cotton French terry hoodie. Pure minimal design.",
+      "description_ku": "هودی لۆکەیی کێش قورس و نەرم، ستایلی سادە و لۆکەی سروشتی.",
+      "price_usd": 55,
+      "condition": "New",
+      "second_hand_grade": null,
+      "gender": "Unisex",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#E0E0E0",
+        "#212121",
+        "#4E342E"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 25,
+      "brand": "Halbzard Basic",
+      "is_featured": true
+    },
+    {
+      "id": "prod-3",
+      "category_id": "cat-jackets",
+      "name_en": "Vintage Denim Trucker Jacket",
+      "name_ku": "چاکەتی کاوی عەنتیقە",
+      "description_en": "Gently used premium raw denim jacket. Exquisite fade and worn-in look. Grade A+ condition.",
+      "description_ku": "چاکەتی کابۆی بەکارهاتووی دەگمەن. ڕەنگێکی ناوازە و گونجاو. لە دۆخێکی نایاب پلەی A+.",
+      "price_usd": 42,
+      "condition": "Second-Hand",
+      "second_hand_grade": "A+",
+      "gender": "Men",
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#1A237E"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 0,
+      "brand": "Levi's Vintage",
+      "is_featured": false
+    },
+    {
+      "id": "prod-4",
+      "category_id": "cat-women-dresses",
+      "name_en": "Silk Wrap Evening Dress",
+      "name_ku": "کراسی ئاوریشمی ئێواران",
+      "description_en": "Flowing pure silk wrap dress with adjustable waist and elegant cuffs. Absolute luxury.",
+      "description_ku": "کراسی ئاوریشمی نەرمی ئافرەتان لەگەڵ کەمەربەندی ڕێکخراو و مەچەکی ناوازە.",
+      "price_usd": 145,
+      "condition": "New",
+      "second_hand_grade": null,
+      "gender": "Women",
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#880E4F",
+        "#004D40",
+        "#1A237E"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 8,
+      "brand": "Massimo Dutti",
+      "is_featured": true
+    },
+    {
+      "id": "prod-5",
+      "category_id": "cat-unisex-street",
+      "name_en": "Oversized Graffiti Tee",
+      "name_ku": "تیشێرتی گەورەکراو ستایلی شەقام",
+      "description_en": "Second-hand high-end Japanese street brand graphic t-shirt. Grade A condition.",
+      "description_ku": "تیشێرتی گەورەی ناوازە ستایلی شەقامی ژاپۆنی. بەکارهاتووی پلە یەک دۆخی زۆر باش پلەی A.",
+      "price_usd": 28,
+      "condition": "Second-Hand",
+      "second_hand_grade": "A",
+      "gender": "Unisex",
+      "sizes": [
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#000000",
+        "#FFFFFF"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 1,
+      "brand": "Neighborhood Tokyo",
+      "is_featured": false
+    },
+    {
+      "id": "prod-6",
+      "category_id": "cat-accessories",
+      "name_en": "Minimalist Saffiano Leather Wallet",
+      "name_ku": "جزدانی چەرمی سافیانۆ",
+      "description_en": "Full-grain luxury leather wallet with solid card-holder compartments.",
+      "description_ku": "جزدانی چەرمی مۆدێرنی نایاب لەگەڵ شوێنی ڕێکخراوی کارتەکان.",
+      "price_usd": 35,
+      "condition": "New",
+      "second_hand_grade": null,
+      "gender": "Unisex",
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "#000000",
+        "#3E2723",
+        "#1A237E"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1627124718515-47f9931b340a?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 14,
+      "brand": "Halbzard Leather",
+      "is_featured": false
+    },
+    {
+      "id": "prod-7",
+      "category_id": "cat-women-dresses",
+      "name_en": "Pleated Linen Summer Dress",
+      "name_ku": "عەزی هاوینەی کەتان",
+      "description_en": "Lightweight and highly breathable natural linen dress. Grade B condition (light minor wear).",
+      "description_ku": "کراسی هاوینەی کەتانی سووک و هەواگۆڕکێی باش. بەکارهاتووی پلە دوو دۆخی ئاسایی پلەی B.",
+      "price_usd": 30,
+      "condition": "Second-Hand",
+      "second_hand_grade": "B",
+      "gender": "Women",
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "colors": [
+        "#F5F5DC",
+        "#004D40"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 2,
+      "brand": "Mango",
+      "is_featured": false
+    },
+    {
+      "id": "prod-8",
+      "category_id": "cat-men-tops",
+      "name_en": "Premium Oxford Button-Down Shirt",
+      "name_ku": "کراسی ئۆکسفۆرد کلاسیک",
+      "description_en": "Woven with 100% fine cotton yarn. Crisp button-down collar and slim-fit tailoring.",
+      "description_ku": "کراسی پیاوانەی نایابی لۆکە، لەگەڵ یەخەی مۆدێرن و دوگمەی ڕێکخراو.",
+      "price_usd": 48,
+      "condition": "New",
+      "second_hand_grade": null,
+      "gender": "Men",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#E3F2FD",
+        "#FFFFFF"
+      ],
+      "images": [
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&auto=format&fit=crop&q=80"
+      ],
+      "stock_quantity": 18,
+      "brand": "Ralph Lauren",
+      "is_featured": true
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord_yv9zfuy6y",
+      "user_id": "usr_admin_1",
+      "total_amount_usd": 36,
+      "shipping_cost_usd": 1,
+      "exchange_rate_at_purchase": 1500,
+      "status": "Pending",
+      "payment_method": "COD",
+      "delivery_notes": "",
+      "applied_coupon_id": null,
+      "discount_amount_usd": 0,
+      "created_at": "2026-07-19T14:23:05.807Z",
+      "updated_at": "2026-07-19T14:23:05.807Z",
+      "customer_name": "Akam Ahmad (Admin)",
+      "customer_phone": "07501234567",
+      "customer_governorate": "Erbil",
+      "customer_city": "Erbil",
+      "customer_address": "Bakhtiyari, Opposite Gulan Tower, Street 100"
+    },
+    {
+      "id": "ord_89vtsoj5o",
+      "user_id": "usr_admin_1",
+      "total_amount_usd": 27.04,
+      "shipping_cost_usd": 1,
+      "exchange_rate_at_purchase": 1500,
+      "status": "Pending",
+      "payment_method": "COD",
+      "delivery_notes": "",
+      "applied_coupon_id": "coup-1",
+      "discount_amount_usd": 15.96,
+      "created_at": "2026-07-19T14:42:21.096Z",
+      "updated_at": "2026-07-19T14:42:21.096Z",
+      "customer_name": "Akam Ahmad (Admin)",
+      "customer_phone": "07501234567",
+      "customer_governorate": "Erbil",
+      "customer_city": "Erbil",
+      "customer_address": "Bakhtiyari, Opposite Gulan Tower, Street 100"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "item_kiolelj3w",
+      "order_id": "ord_yv9zfuy6y",
+      "product_id": "prod-6",
+      "quantity": 1,
+      "selected_size": "One Size",
+      "selected_color": "#000000",
+      "price_usd_at_purchase": 35,
+      "product_name_en": "Minimalist Saffiano Leather Wallet",
+      "product_name_ku": "جزدانی چەرمی سافیانۆ",
+      "product_image": "https://images.unsplash.com/photo-1627124718515-47f9931b340a?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "item_uqb83p67r",
+      "order_id": "ord_89vtsoj5o",
+      "product_id": "prod-3",
+      "quantity": 1,
+      "selected_size": "M",
+      "selected_color": "#1A237E",
+      "price_usd_at_purchase": 42,
+      "product_name_en": "Vintage Denim Trucker Jacket",
+      "product_name_ku": "چاکەتی کاوی عەنتیقە",
+      "product_image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800&auto=format&fit=crop&q=80"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "coup-1",
+      "code": "AKAMAKAM",
+      "discount_type": "percentage",
+      "discount_value": 38,
+      "min_order_amount_usd": 6,
+      "max_uses": 200,
+      "used_count": 33,
+      "start_date": "2026-01-01T00:00:00.000Z",
+      "end_date": "2026-12-31T23:59:00.000Z",
+      "is_active": true,
+      "max_order_amount_usd": 50,
+      "name": "AZAZA",
+      "description": "",
+      "status": "Active",
+      "one_use_per_customer": false,
+      "product_restriction_type": "entire_store",
+      "restricted_category_ids": [],
+      "restricted_brands": [],
+      "restricted_product_ids": [],
+      "excluded_category_ids": [],
+      "excluded_brands": [],
+      "excluded_product_ids": [],
+      "customer_restriction_type": "everyone",
+      "restricted_customer_ids": [],
+      "auto_apply": true,
+      "campaign_slug": "azaz",
+      "banner_image": ""
+    },
+    {
+      "id": "coup-2",
+      "code": "WELCOME10",
+      "discount_type": "fixed_amount",
+      "discount_value": 10,
+      "min_order_amount_usd": 40,
+      "max_uses": null,
+      "used_count": 58,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z",
+      "is_active": true
+    },
+    {
+      "id": "coup-3",
+      "code": "HALBZARD5",
+      "discount_type": "percentage",
+      "discount_value": 5,
+      "min_order_amount_usd": 0,
+      "max_uses": 1000,
+      "used_count": 147,
+      "start_date": "2026-01-01T00:00:00Z",
+      "end_date": "2026-12-31T23:59:59Z",
+      "is_active": true
+    }
+  ],
+  "store_settings": [
+    {
+      "id": "set-1",
+      "key": "shipping_erbil",
+      "value": "1.00",
+      "description": "Shipping cost inside Erbil city ($)"
+    },
+    {
+      "id": "set-2",
+      "key": "shipping_outside_erbil",
+      "value": "2.00",
+      "description": "Shipping cost to other governorates ($)"
+    },
+    {
+      "id": "set-3",
+      "key": "usd_to_iqd_rate",
+      "value": "1500",
+      "description": "USD to Iraqi Dinar exchange rate"
+    }
+  ],
+  "audit_logs": [
+    {
+      "id": "log_id0ubbqkw",
+      "user_id": "usr_admin_1",
+      "user_name": "Akam Ahmad (Admin)",
+      "action_type": "UPDATE",
+      "table_name": "coupons",
+      "old_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":33,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":50,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":true,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "new_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":33,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":50,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":true,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "timestamp": "2026-07-19T15:03:27.026Z"
+    },
+    {
+      "id": "log_978xpybt9",
+      "user_id": "usr_admin_1",
+      "user_name": "Akam Ahmad (Admin)",
+      "action_type": "UPDATE",
+      "table_name": "coupons",
+      "old_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":33,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":50,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":false,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "new_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":33,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":50,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":true,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "timestamp": "2026-07-19T14:51:35.907Z"
+    },
+    {
+      "id": "log_88uru90io",
+      "user_id": "usr_admin_1",
+      "user_name": "Akam Ahmad (Admin)",
+      "action_type": "UPDATE",
+      "table_name": "coupons",
+      "old_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":32,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":11,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":false,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "new_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":32,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":50,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":false,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "timestamp": "2026-07-19T14:41:57.951Z"
+    },
+    {
+      "id": "log_01vm1fe8m",
+      "user_id": "usr_admin_1",
+      "user_name": "Akam Ahmad (Admin)",
+      "action_type": "UPDATE",
+      "table_name": "coupons",
+      "old_data": "{\"id\":\"coup-1\",\"code\":\"EID2026\",\"discount_type\":\"percentage\",\"discount_value\":15,\"min_order_amount_usd\":50,\"max_uses\":200,\"used_count\":32,\"start_date\":\"2026-01-01T00:00:00Z\",\"end_date\":\"2026-12-31T23:59:59Z\",\"is_active\":true}",
+      "new_data": "{\"id\":\"coup-1\",\"code\":\"AKAMAKAM\",\"discount_type\":\"percentage\",\"discount_value\":38,\"min_order_amount_usd\":6,\"max_uses\":200,\"used_count\":32,\"start_date\":\"2026-01-01T00:00:00.000Z\",\"end_date\":\"2026-12-31T23:59:00.000Z\",\"is_active\":true,\"max_order_amount_usd\":11,\"name\":\"AZAZA\",\"description\":\"\",\"status\":\"Active\",\"one_use_per_customer\":false,\"product_restriction_type\":\"entire_store\",\"restricted_category_ids\":[],\"restricted_brands\":[],\"restricted_product_ids\":[],\"excluded_category_ids\":[],\"excluded_brands\":[],\"excluded_product_ids\":[],\"customer_restriction_type\":\"everyone\",\"restricted_customer_ids\":[],\"auto_apply\":false,\"campaign_slug\":\"azaz\",\"banner_image\":\"\"}",
+      "timestamp": "2026-07-19T14:39:51.041Z"
+    }
+  ],
+  "role_permissions": {
+    "Owner Admin": [
+      "Manage Products",
+      "Manage Orders",
+      "Manage Customers",
+      "Manage Coupons",
+      "Manage Reports",
+      "Manage Database",
+      "Manage Settings",
+      "Manage Administrators",
+      "Print Orders",
+      "View Analytics",
+      "Export Data"
+    ],
+    "Super Admin": [
+      "Manage Products",
+      "Manage Orders",
+      "Manage Customers",
+      "Manage Coupons",
+      "Manage Reports",
+      "Manage Settings",
+      "Print Orders",
+      "View Analytics",
+      "Export Data"
+    ],
+    "Manager": [
+      "Manage Products",
+      "Manage Orders",
+      "Manage Customers",
+      "Manage Coupons",
+      "Print Orders",
+      "View Analytics"
+    ],
+    "Warehouse": [
+      "Manage Products",
+      "Print Orders"
+    ],
+    "Order Manager": [
+      "Manage Orders",
+      "Print Orders"
+    ],
+    "Support": [
+      "Manage Customers",
+      "Manage Orders"
+    ],
+    "Content Editor": [
+      "Manage Products",
+      "Manage Coupons"
+    ],
+    "Printer Operator": [
+      "Print Orders"
+    ],
+    "Read Only": [
+      "View Analytics"
+    ]
+  },
+  "admin_login_history": []
+}

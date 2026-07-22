@@ -1,0 +1,6 @@
+{
+  "name": "Halbzard",
+  "description": "Premium clothing e-commerce platform tailored for the Kurdistan Region and Iraq, featuring dynamic dual-currency calculations, Kurdish and English localization, and a comprehensive admin management console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
